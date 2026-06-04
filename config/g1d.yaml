@@ -1,0 +1,15 @@
+service_id: "model/flower_vla-debug"
+
+# arm_init_pose: [-0.10619864,  0.0705221 ,  0.03578889, -0.07577807,  0.13745967,
+#        -0.15622328,  0.11971457, -0.11841773,  0.06631321,  0.01299439,
+#        -0.02468327, -0.08430199, -0.2215111 , -0.15421999]
+arm_init_pose: [ 0.2737165 ,  0.08652774,  0.09840845, -0.18675974, -0.07977933,
+       -0.29931545, -0.10980459,  0.19422013, -0.06546361, -0.02694433,
+       -0.04040231, -0.11040998, -0.42810324, -0.05356358]
+robot_type: "Unitree_G1_D_Clamper"
+action_chunk_size: 64
+valid_action_start_idx: 0
+valid_action_end_idx: 64
+control_freq: 15
+need_predict_g_threshold: 24
+infer_delay_time: null

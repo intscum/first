@@ -1,0 +1,16 @@
+[submodule "3rdparty/unitree_sdk2_python"]
+	path = 3rdparty/unitree_sdk2_python
+	url = https://github.com/unitreerobotics/unitree_sdk2_python.git
+[submodule "3rdparty/cyclonedds"]
+	path = 3rdparty/cyclonedds
+	url = https://github.com/eclipse-cyclonedds/cyclonedds.git
+	branch = releases/0.10.x
+[submodule "3rdparty/inspire_hand_ws"]
+	path = 3rdparty/inspire_hand_ws
+	url = https://github.com/NaCl-1374/inspire_hand_ws.git
+[submodule "3rdparty/vla_infer"]
+	path = 3rdparty/vla_infer
+	url = ssh://git@10.9.46.21:9022/ch_robot/alg_group/robot-api/vla_infer.git
+[submodule "3rdparty/teleimager"]
+	path = 3rdparty/teleimager
+	url = https://github.com/unitreerobotics/teleimager.git

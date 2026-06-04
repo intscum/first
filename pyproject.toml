@@ -1,0 +1,14 @@
+[project]
+name = "g1-control"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "logging-mp>=0.2.0",
+    "opencv-python",
+    "numpy",
+    "scipy",
+    "loop-rate-limiters",
+    "loguru"
+]

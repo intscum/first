@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/data/yangxi/workspace/for_unitree_g1/g1_control/model_deploy/model_deploy_hand_arm_act_smooth.py", line 194, in <module>
+    main(args)
+  File "/data/yangxi/workspace/for_unitree_g1/g1_control/model_deploy/model_deploy_hand_arm_act_smooth.py", line 131, in main
+    actions = client.infer(step=step,joints_state=joints_state,obs_img=img,task=task,robot_type=robot_type)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/yangxi/workspace/for_unitree_g1/g1_control/model_deploy/model_client.py", line 61, in infer
+    response = self.client_pipe.invoke("infer", {"step": step,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/yangxi/workspace/for_unitree_g1/hong_atom/python/hong_atom_bridge/hong_atom_bridge/communication/rpc_pipe.py", line 90, in invoke
+    raise e
+  File "/data/yangxi/workspace/for_unitree_g1/hong_atom/python/hong_atom_bridge/hong_atom_bridge/communication/rpc_pipe.py", line 87, in invoke
+    return json.loads(reply.ok.payload.to_string())
+                      ^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'payload'
+

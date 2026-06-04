@@ -1,0 +1,54 @@
+ARG BASE_IMAGE
+
+FROM ${BASE_IMAGE}
+
+# ------
+# Base
+# ------
+ARG HOME=/root
+ARG HTTP_PROXY_ADDRESS
+
+ARG SOFTWARE_DIR=${HOME}/software
+ARG DOWNLOAD_DIR=${HOME}/download
+ARG PROJECT_DIR=/workspace/vla_infer
+RUN mkdir -p ${SOFTWARE_DIR} \
+    && mkdir -p ${DOWNLOAD_DIR} \
+    && mkdir -p ${PROJECT_DIR}
+
+# Init env robot
+RUN PY_VER=$(python -V | awk '{print $2}' | cut -d. -f1,2,3) && \
+    conda create -y -n robot python=${PY_VER} && \
+    conda clean -afy && \
+    conda init zsh && \
+    echo "conda activate robot" >> ~/.zshrc
+
+SHELL ["conda", "run", "-n", "robot", "/usr/bin/zsh", "-c"]
+
+RUN uv pip install loguru numpy scipy loop-rate-limiters opencv-python meshcat
+RUN conda install pinocchio -c conda-forge
+
+# RUN conda install conda-forge::ffmpeg
+
+# # [PyTorch]
+# ENV http_proxy="${HTTP_PROXY_ADDRESS}"
+# ENV https_proxy="${HTTP_PROXY_ADDRESS}"
+# ENV HTTP_PROXY="${HTTP_PROXY_ADDRESS}"
+# ENV HTTPS_PROXY="${HTTP_PROXY_ADDRESS}"
+# RUN uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# ENV http_proxy=""
+# ENV https_proxy=""
+# ENV HTTP_PROXY=""
+# ENV HTTPS_PROXY=""
+
+# # Copy code
+# COPY . ${PROJECT_DIR}
+
+# # Install
+# RUN cd ${PROJECT_DIR}/3rdparty/lerobot && \
+#     uv pip install -e . && \
+#     cd ${PROJECT_DIR}/robot_comm && \
+#     uv pip install -e . && \
+#     cd  ${PROJECT_DIR} && \
+#     uv pip install -e .
+
+CMD ["/bin/zsh"]
